@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Samiksha 💖</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+
+<style>
+  body {
+    font-family: 'Dancing Script', cursive;
+    margin: 0;
+    padding: 0;
+    text-align: center;
+    overflow: hidden;
+    height: 100vh;
+    color: #fff;
+    position: relative;
+
+    /* Background image */
+    background: url('https://share.google/f31LvhCgdOdzoOdFq') center/cover no-repeat;
+
+    /* Optional gradient overlay for readability */
+    background-blend-mode: overlay;
+    background-color: rgba(255,102,179,0.5);
+  }
+
+  .quiz-container, .proposal {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    padding: 20px;
+    z-index: 1;
+    position: relative;
+  }
+
+  .question {
+    font-size: 1.6em;
+    margin-bottom: 30px;
+    font-weight: 700;
+    opacity: 1;
+    transition: opacity 0.5s;
+  }
+
+  .options {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    width: 100%;
+    max-width: 350px;
+  }
+
+  .options button {
+    width: 100%;
+    background-color: #ff66b3;
+    border: none;
+    color: white;
+    font-size: 1.2em;
+    padding: 15px;
+    border-radius: 30px;
+    transition: 0.3s, box-shadow 0.5s;
+    cursor: pointer;
+    font-family: 'Dancing Script', cursive;
+  }
+
+  .options button:hover {
+    background-color: #ff3385;
+    box-shadow: 0 0 15px #ff66b3;
+  }
+
+  .options button:active {
+    transform: scale(0.97);
+  }
+
+  .heart {
+    position: absolute;
+    font-size: 20px;
+    z-index: 0;
+    pointer-events: none;
+    animation: float linear forwards;
+    opacity: 0.8;
+  }
+
+  @keyframes float {
+    0% { transform: translate(0,0) rotate(0deg); opacity: 0.8; }
+    100% { transform: translate(var(--x), var(--y)) rotate(360deg); opacity: 0; }
+  }
+
+  .proposal {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+  }
+
+  .proposal h1 {
+    font-size: 1.8em;
+    margin-bottom: 25px;
+  }
+
+  .proposal-buttons {
+    display: flex;
+    gap: 30px;
+    position: relative;
+    justify-content: center;
+    align-items: center;
+    margin-top: 20px;
+  }
+
+  #yesBtn {
+    background-color: #ff66b3;
+    border: none;
+    color: white;
+    font-size: 1.3em;
+    padding: 12px 25px;
+    border-radius: 30px;
+    cursor: pointer;
+    font-family: 'Dancing Script', cursive;
+    transition: 0.3s, box-shadow 0.5s;
+  }
+  #yesBtn:hover {
+    background-color: #ff3385;
+    box-shadow: 0 0 15px #ff66b3;
+  }
+
+  #noBtn {
+    position: relative;
+    background-color: #ff66b3;
+    border: none;
+    color: white;
+    font-size: 1.3em;
+    padding: 12px 25px;
+    border-radius: 30px;
+    cursor: pointer;
+    font-family: 'Dancing Script', cursive;
+    transition: 0.3s, box-shadow 0.5s;
+  }
+  #noBtn:hover {
+    background-color: #ff3385;
+    box-shadow: 0 0 15px #ff66b3;
+  }
+</style>
+</head>
+<body>
+
+<div class="quiz-container" id="quiz">
+  <div class="question" id="questionText"></div>
+  <div class="options" id="options"></div>
+</div>
+
+<div class="proposal" id="proposal">
+  <h1 id="proposalText">💖 Elara, ek last queston... 💖<br>will you be mine baby jiii?</h1>
+  
+  <div class="proposal-buttons">
+    <button id="yesBtn">Yes 💞</button>
+    <button id="noBtn">No 😅</button>
+  </div>
+</div>
+
+<script>
+const QUESTIONS = [
+  { q: 'Who am I to you?', choices: ['boyfriend', 'Bas ek dost🙄'], answerIndex: 0 },
+  { q: "When's my birthday? 😭💗✋🏻", choices: ['December 9', 'December 19'], answerIndex: 1 },
+  { q: "Who's my cutieee? 🎀", choices: ['Me ofccc💋💐', 'hogi koi 🙄🔪'], answerIndex: 0 },
+  { q: 'Drink water rn!!', choices: ['Yess ✋🏻😭', 'No 👺'], answerIndex: 0 },
+  { q: "Don’t you dare leave me 🙄🔪", choices: ['Never baby gurll 😭✋🏻', 'I’ll soon 🙄'], answerIndex: 0 }
+];
+
+let currentQ = 0;
+const quiz = document.getElementById('quiz');
+const questionText = document.getElementById('questionText');
+const optionsDiv = document.getElementById('options');
+const proposal = document.getElementById('proposal');
+const noBtn = document.getElementById('noBtn');
+const yesBtn = document.getElementById('yesBtn');
+
+const heartTypes = ['💓','🎀','💐','💋','💗'];
+
+function showQuestion() {
+  const q = QUESTIONS[currentQ];
+  questionText.style.opacity = 0;
+  setTimeout(() => {
+    questionText.textContent = q.q;
+    optionsDiv.innerHTML = '';
+    q.choices.forEach((choice, i) => {
+      const btn = document.createElement('button');
+      btn.textContent = choice;
+      btn.onclick = () => {
+        if (i !== q.answerIndex) {
+          optionsDiv.innerHTML = '';
+          const correctBtn = document.createElement('button');
+          correctBtn.textContent = q.choices[q.answerIndex];
+          correctBtn.onclick = nextQuestion;
+          correctBtn.style.backgroundColor = '#ff3385';
+          correctBtn.style.color = 'white';
+          correctBtn.style.boxShadow = '0 0 15px #ff66b3';
+          optionsDiv.appendChild(correctBtn);
+        } else {
+          nextQuestion();
+        }
+      };
+      optionsDiv.appendChild(btn);
+    });
+    questionText.style.opacity = 1;
+  }, 300);
+}
+
+function nextQuestion() {
+  currentQ++;
+  if (currentQ < QUESTIONS.length) {
+    showQuestion();
+  } else {
+    quiz.style.display = 'none';
+    proposal.style.display = 'flex';
+  }
+}
+
+// Floating hearts
+function spawnHearts() {
+  setInterval(() => {
+    const heart = document.createElement('div');
+    heart.classList.add('heart');
+    heart.textContent = heartTypes[Math.floor(Math.random()*heartTypes.length)];
+    heart.style.left = Math.random() * window.innerWidth + 'px';
+    heart.style.top = Math.random() * window.innerHeight + 'px';
+    const xMove = (Math.random()*400-200)+'px';
+    const yMove = (Math.random()*-600-100)+'px';
+    const duration = 4 + Math.random()*4;
+    heart.style.setProperty('--x', xMove);
+    heart.style.setProperty('--y', yMove);
+    heart.style.animationDuration = duration + 's';
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(), duration*1000);
+  }, 300);
+}
+
+// Teleport No button randomly on click
+function teleportNoButton() {
+  const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+  const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+  noBtn.style.position = 'absolute';
+  noBtn.style.left = `${x}px`;
+  noBtn.style.top = `${y}px`;
+}
+
+yesBtn.addEventListener('click', () => {
+  alert('oh i love you baby jiiii 💕');
+});
+
+noBtn.addEventListener('click', teleportNoButton);
+
+window.addEventListener('DOMContentLoaded', () => {
+  showQuestion();
+  spawnHearts();
+});
+</script>
+</body>
+</html>
